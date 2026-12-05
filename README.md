@@ -67,8 +67,8 @@ List video models · Check video credits · Build a storyboard · Generate a vid
 - "Find skincare video ads on TikTok from the last 30 days."
 - "Who are the closest competitors to this brand, and what are they running?"
 - "Analyze this ad and give me its transcript."
-- "Make three image ad variations for this product page: <url>."
-- "Check my video credits, then build a 15-second storyboard for <url>."
+- "Make three image ad variations for this product page: https://example.com/product."
+- "Check my video credits, then build a 15-second storyboard for https://example.com/product."
 
 ## Accounts and credits
 

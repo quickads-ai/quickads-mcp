@@ -50,6 +50,12 @@ Search for "Quickads" in ChatGPT's plugins, then select Install plugin and sign 
 }
 ```
 
+**Gemini CLI**
+```bash
+gemini extensions install https://github.com/quickads-ai/quickads-mcp
+```
+Then run `/mcp auth quickads` inside Gemini CLI and sign in to QuickAds in the browser.
+
 ## Tools
 
 **Ad research (both servers)**

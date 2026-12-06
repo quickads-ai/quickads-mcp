@@ -80,6 +80,26 @@ List video models · Check video credits · Build a storyboard · Generate a vid
 
 You need a QuickAds account, and you can create one during sign-in. Research tools work on any account. Image and video generation use your QuickAds plan's credits; image generation over MCP needs a paid plan. Plans and pricing: https://www.quickads.ai
 
+## Troubleshooting
+
+**Sign-in fails or the browser does not come back**
+Remove the QuickAds connector, add it again with the same URL, and sign in to QuickAds when the browser opens. Make sure pop-ups are allowed for your AI client.
+
+**"Your QuickAds sign-in is out of date"**
+Sign out of QuickAds, sign in again, then reconnect the connector.
+
+**Some tools are missing**
+Disconnect and reconnect the connector so your client reloads the tool list. Check that you used the right URL: `/mcp-discover` has ad research only, and `/mcp-quickads` adds image ads and video.
+
+**A search comes back empty**
+The QuickAds library may not have ads for that query yet. Remove a filter, widen the date range, or ask for fresh ads from the platform. A live search can take up to a minute.
+
+**Image or video generation is refused**
+Generation uses your QuickAds plan's credits, and image generation over MCP needs a paid plan. Ask your assistant to check your video credits, or see https://www.quickads.ai for plans.
+
+**Still stuck?**
+Email support@quickads.ai with the prompt you used, the time it happened and the error message you saw.
+
 ## Links
 
 - Website: https://www.quickads.ai/mcp

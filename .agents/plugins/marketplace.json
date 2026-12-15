@@ -1,0 +1,12 @@
+{
+  "name": "quickads",
+  "interface": { "displayName": "QuickAds" },
+  "plugins": [
+    {
+      "name": "quickads",
+      "source": { "source": "local", "path": "./plugins/quickads" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

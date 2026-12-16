@@ -1,21 +1,36 @@
 {
   "name": "quickads",
-  "version": "0.1.0",
-  "description": "Ad research for AI agents: search the ads brands and their competitors run on Meta, TikTok, YouTube, Google and LinkedIn, then tear them down. Connects the QuickAds MCP server.",
-  "author": { "name": "QuickAds", "email": "support@quickads.ai", "url": "https://www.quickads.ai" },
+  "version": "0.2.0",
+  "description": "Ad research and ad creation for AI agents: search the ads brands and their competitors run on Meta, TikTok, YouTube, Google and LinkedIn, tear them down, get a weekly winners report, and make image ads from a product URL. Connects the QuickAds MCP servers (research is free; creating ads uses credits).",
+  "author": {
+    "name": "QuickAds",
+    "email": "support@quickads.ai",
+    "url": "https://www.quickads.ai"
+  },
   "homepage": "https://www.quickads.ai/mcp",
   "repository": "https://github.com/quickads-ai/quickads-mcp",
-  "keywords": ["ads", "ad research", "competitor analysis", "marketing"],
+  "keywords": [
+    "ads",
+    "ad research",
+    "competitor analysis",
+    "marketing",
+    "ad creative",
+    "weekly ad report"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "QuickAds",
-    "shortDescription": "Research the ads brands and competitors run",
+    "shortDescription": "Research ads and make new ones",
     "developerName": "QuickAds",
     "category": "Productivity",
     "websiteURL": "https://www.quickads.ai/mcp",
     "privacyPolicyURL": "https://www.quickads.ai/privacy-policy",
     "termsOfServiceURL": "https://www.quickads.ai/terms-of-use",
-    "defaultPrompt": ["Tear down the Meta ads of my three closest competitors"]
+    "defaultPrompt": [
+      "Tear down the Meta ads of my three closest competitors",
+      "Give me this week's winning ads from my competitors",
+      "Make image ads for this product page: <URL>"
+    ]
   }
 }

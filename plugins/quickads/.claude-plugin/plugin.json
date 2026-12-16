@@ -1,10 +1,23 @@
 {
   "name": "quickads",
   "displayName": "QuickAds",
-  "version": "0.1.0",
-  "description": "Ad research for AI agents: search the ads brands and their competitors run on Meta, TikTok, YouTube, Google and LinkedIn, then tear them down. Connects the QuickAds MCP server.",
-  "author": { "name": "QuickAds", "email": "support@quickads.ai", "url": "https://www.quickads.ai" },
+  "version": "0.2.0",
+  "description": "Ad research and ad creation for AI agents: search the ads brands and their competitors run on Meta, TikTok, YouTube, Google and LinkedIn, tear them down, get a weekly winners report, and make image ads from a product URL. Connects the QuickAds MCP servers (research is free; creating ads uses credits).",
+  "author": {
+    "name": "QuickAds",
+    "email": "support@quickads.ai",
+    "url": "https://www.quickads.ai"
+  },
   "homepage": "https://www.quickads.ai/mcp",
   "repository": "https://github.com/quickads-ai/quickads-mcp",
-  "keywords": ["ads", "ad research", "competitor analysis", "meta ad library", "tiktok ads", "marketing"]
+  "keywords": [
+    "ads",
+    "ad research",
+    "competitor analysis",
+    "meta ad library",
+    "tiktok ads",
+    "marketing",
+    "ad creative",
+    "weekly ad report"
+  ]
 }

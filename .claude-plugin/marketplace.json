@@ -1,14 +1,23 @@
 {
   "name": "quickads",
   "description": "QuickAds plugins: ad research skills that run on the QuickAds MCP server.",
-  "owner": { "name": "QuickAds", "email": "support@quickads.ai", "url": "https://www.quickads.ai" },
+  "owner": {
+    "name": "QuickAds",
+    "email": "support@quickads.ai",
+    "url": "https://www.quickads.ai"
+  },
   "plugins": [
     {
       "name": "quickads",
       "source": "./plugins/quickads",
-      "description": "Connects the QuickAds MCP server and adds a competitor ad teardown skill.",
+      "description": "Connects the QuickAds MCP servers and adds skills for ad research, competitor ad teardowns, weekly winners reports and ads from a product URL.",
       "category": "marketing",
-      "tags": ["ads", "ad research", "competitor analysis", "mcp"]
+      "tags": [
+        "ads",
+        "ad research",
+        "competitor analysis",
+        "mcp"
+      ]
     }
   ]
 }

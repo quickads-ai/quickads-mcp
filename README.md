@@ -5,14 +5,14 @@ QuickAds connects your AI assistant to ad research and ad production in one remo
 - **Research:** search ads that already ran, see a brand's ad mix at a glance, find competitors and similar ads, and get a breakdown and transcript of any ad.
 - **Create:** make image ads from templates or reference ads, and videos from templates, clips and storyboards.
 
-This repository holds documentation, client configuration and an agent skill. QuickAds is a hosted service; no source code is published here.
+This repository holds documentation, client configuration and agent skills. QuickAds is a hosted service; no source code is published here.
 
 ## Servers
 
-| Server | URL | What it includes |
-|---|---|---|
-| QuickAds | `https://api.brandbooster.ai/mcp-quickads` | Ad research + image ads + video |
-| QuickAds Discover | `https://api.brandbooster.ai/mcp-discover` | Ad research only |
+| Server | Name in commands | URL | What it includes |
+|---|---|---|---|
+| QuickAds | `quickads` | `https://api.brandbooster.ai/mcp-quickads` | Ad research + image ads + video (creating ads uses credits) |
+| QuickAds Discover | `quickads-discover` | `https://api.brandbooster.ai/mcp-discover` | Ad research only (free with a QuickAds account) |
 
 - Transport: Streamable HTTP
 - Auth: OAuth 2.1 (dynamic client registration, PKCE). You sign in with your QuickAds account in the browser. No API key.
@@ -20,24 +20,29 @@ This repository holds documentation, client configuration and an agent skill. Qu
 
 ## Connect
 
-Pick one URL from the table above. Research only? Use `/mcp-discover`. Every client signs you in to QuickAds in the browser the first time a tool runs.
+Pick one server from the table above. The commands below add `quickads`. Research only? Use the name `quickads-discover` and the `/mcp-discover` URL in the same command. Every client signs you in to QuickAds in the browser the first time a tool runs.
 
 **ChatGPT**
 Open the [QuickAds app in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aa2f4b4b2b0819199dbaa94be81be12), select Install plugin and sign in. Business workspaces may need an admin to allow it.
 
 **Claude (claude.ai or desktop)**
-QuickAds Discover (research only) is in Claude's connectors directory: search for QuickAds Discover, select Connect and sign in to QuickAds. For the full QuickAds server, add it as a custom connector: Plugins → Add → Add custom connector → name it QuickAds, paste `https://api.brandbooster.ai/mcp-quickads` → Add → Connect → sign in to QuickAds. On Team and Enterprise plans only an owner can add a custom connector. [Claude's guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+QuickAds Discover (research only) is in Claude's connectors directory: search for QuickAds Discover, select Connect and sign in to QuickAds. For the full QuickAds server, add a custom connector: open Customize → Connectors, select + Add → Add custom connector, name it QuickAds, paste `https://api.brandbooster.ai/mcp-quickads`, then Connect and sign in to QuickAds. On Team and Enterprise plans an owner adds it in Organization settings → Connectors (Add → Custom → Web), then each member connects. [Claude's guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
 **Claude Code**
 ```bash
 claude mcp add --transport http --scope user quickads https://api.brandbooster.ai/mcp-quickads
+# research only:
+claude mcp add --transport http --scope user quickads-discover https://api.brandbooster.ai/mcp-discover
 ```
-Then run `/mcp` inside Claude Code, pick quickads and choose Authenticate. Or install the plugin below, which also adds the competitor-ad-teardown skill.
+Then run `/mcp` inside Claude Code, pick quickads and choose Authenticate. Or install the plugin below, which also adds the QuickAds skills.
 
 **Codex**
 ```bash
 codex mcp add quickads --url https://api.brandbooster.ai/mcp-quickads
 codex mcp login quickads
+# research only:
+codex mcp add quickads-discover --url https://api.brandbooster.ai/mcp-discover
+codex mcp login quickads-discover
 ```
 Or add `[mcp_servers.quickads]` with `url = "https://api.brandbooster.ai/mcp-quickads"` to `~/.codex/config.toml`. No local browser? Use `codex mcp login quickads --no-browser`. Codex asks you to approve ad searches, because a search saves the new ads it finds.
 
@@ -64,12 +69,19 @@ Sign in to GitHub Copilot and send one chat message first. Then select Authentic
 **Gemini CLI**
 ```bash
 gemini mcp add --transport http quickads https://api.brandbooster.ai/mcp-quickads
+# research only:
+gemini mcp add --transport http quickads-discover https://api.brandbooster.ai/mcp-discover
 ```
 Or install it as an extension: `gemini extensions install https://github.com/quickads-ai/quickads-mcp`. Then run `/mcp auth quickads` inside Gemini CLI and sign in.
 
 ## Plugin and skill
 
-This repository is also a plugin marketplace. The `quickads` plugin connects the research server (`/mcp-discover`) and adds one skill, `competitor-ad-teardown`: name a brand and it finds the competitors, pulls their strongest ads and writes up the hooks, offers, formats and angles that repeat.
+This repository is also a plugin marketplace. The `quickads` plugin connects two servers: `quickads-discover` (research, `/mcp-discover`, free) and `quickads` (research and creation, `/mcp-quickads`, creating ads uses credits). Each asks you to sign in once. It adds four skills:
+
+- `quickads-ad-research`: a brand's ads at a glance, ads for a keyword or niche, or one ad explained with its transcript.
+- `competitor-ad-teardown`: name a brand and it finds the competitors, pulls their strongest ads and writes up the hooks, offers, formats and angles that repeat.
+- `quickads-weekly-winners`: the strongest ads a brand, its competitors or a niche started in the last 7 days, as a dated report.
+- `quickads-ads-from-product-url`: give a product page URL; it reads the product and brand, lets you pick a photo and templates, quotes the credit cost and makes the image ads after your yes.
 
 **Claude Code**
 ```
@@ -83,7 +95,7 @@ codex plugin marketplace add quickads-ai/quickads-mcp
 ```
 Then install `quickads` from the plugin list.
 
-Using another agent? Copy `plugins/quickads/skills/competitor-ad-teardown/` into its skills folder (for example `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code) and connect the server as shown above.
+Using another agent? Copy the folders under `plugins/quickads/skills/` into its skills folder (for example `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code) and connect the server as shown above.
 
 Your MCP client may also list job prompts from the server: `competitor_ad_teardown`, `brand_ad_snapshot`, `winning_hooks`, and on `/mcp-quickads` also `ad_to_new_ad`.
 
@@ -137,11 +149,12 @@ Ask your assistant to send feedback with `quickads_feedback`; it reaches the Qui
 ## Changes
 
 **16 Dec 2026**
+- Server names in every command: `quickads-discover` for `/mcp-discover` and `quickads` for `/mcp-quickads`. The plugin's research server was called `quickads` and its creation server `quickads-create`; reconnect if you added them under the old names.
 - Official MCP Registry names are now `ai.quickads/quickads` and `ai.quickads/quickads-discover`. The old names still work.
 - QuickAds Discover is published in Claude's connectors directory. Claude setup above says how to connect from there.
 
 **10 Dec 2026**
-- Plugin marketplace for Claude Code and Codex, with the `competitor-ad-teardown` skill.
+- Plugin marketplace for Claude Code and Codex, with four skills: ad research, competitor ad teardown, weekly winners and ads from a product URL.
 - Setup steps for every client in this README, including Codex and the `gemini mcp add` command.
 - Claude: setup now says to add a custom connector.
 

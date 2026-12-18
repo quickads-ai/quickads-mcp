@@ -1,4 +1,6 @@
 # QuickAds MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-quickads-ai-quickads-mcp-671580b6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-quickads-ai-quickads-mcp-671580b6)
+
 
 QuickAds connects your AI assistant to ad research and ad production in one remote MCP server.
 

@@ -1,6 +1,6 @@
 ---
 name: quickads-ads-from-product-url
-description: "Requires the full QuickAds MCP server (quickads, research and creation). Makes image ads for a product from its web page URL with QuickAds: reads the product details and brand (logo, colours) from the page, lets the user pick a product photo and ad templates, quotes the credit cost, then generates the ads. Use when the user gives a product or store URL and asks for ads, ad creatives, ad variations or social ads for it. Uses credits, so it always quotes the cost and waits for a yes. Not for researching other brands' ads."
+description: "Requires the full QuickAds MCP server (quickads, research and creation). Makes image ads for a product from its web page URL with QuickAds: reads the product details and brand (logo, colours) from the page, lets the user pick ad templates, a product photo, logo, colours and model, quotes the credit cost, then generates the ads. Use when the user gives a product or store URL and asks for ads, ad creatives, ad variations or social ads for it. Uses credits, so it always quotes the cost and waits for a yes. Not for researching other brands' ads."
 ---
 
 # Ads from a product URL
@@ -20,12 +20,13 @@ Each tool's own description gives the exact order of questions. Follow it: ask o
 Input: one product or store URL (ask for it if missing).
 
 1. `quickads_start` once, to confirm the account.
-2. `get_product_details_from_url` with the URL. Keep the returned `product_details` object exactly as returned; do not retype or summarise it, because its `brand` block carries the logo and colours.
-3. `scrape_product_images_from_url` with the same URL, alone in its turn. The user clicks a product photo (or uploads one in the widget). Use the URL it reports as `product_image_url`.
-4. `list_ad_templates` (pass `has_product_image=True`, and a `query` from the product category). The user picks one or more templates; keep their `template_id`s.
-5. `check_image_credits` with `images` = number of templates picked and `tool="generate_from_ad_template"`. Tell the user the cost and their balance, and ask for a yes. Do not generate without it.
-6. `generate_from_ad_template` with `template_image_ids`, `product_image_url`, the unchanged `product_details`, and the same URL as `web_url`.
-7. Poll `get_task_status` with the `task_id` until it is done, then call `show_ad_result` to show the ads. Coding agents do not list `show_ad_result`; give the user the image links from `get_task_status` instead.
+2. `list_ad_templates` alone in its turn (pass `has_product_image=True`, and a `query` from the product category). The user picks one or more templates; keep their `template_id`s.
+3. `get_product_details_from_url` with the URL. Keep the returned `product_details` object exactly as returned; do not retype or summarise it, because its `brand` block carries the logo and colours.
+4. `scrape_product_images_from_url` with the same URL, alone in its turn. The user clicks a product photo (or uploads one in the widget). Use the URL it reports as `product_image_url`.
+5. Ask, one per turn: logo yes or no, brand colours yes or no, then the model (Nano Banana `model_1`, Nano Banana Pro `model_2`, Nano Banana 2 `model_3`, GPT Image 2.5 `model_7`), then the copy (let the AI write it, or the user's own heading, subheading and CTA).
+6. `check_image_credits` with `images` = number of templates picked, `model` = the chosen model and `tool="generate_from_ad_template"`. Tell the user the cost and their balance, and ask for a yes. Do not generate without it.
+7. `generate_from_ad_template` with `template_image_ids`, `product_image_url`, the unchanged `product_details`, the same URL as `web_url`, and the answers above.
+8. Poll `get_task_status` with the `task_id` until it is done, then call `show_ad_result` to show the ads. Coding agents do not list `show_ad_result`; give the user the image links from `get_task_status` instead.
 
 If a call returns `plan_required`, the account has no plan or credits for this: tell the user and link https://www.quickads.ai/pricing. Do not retry.
 

@@ -78,6 +78,20 @@ gemini mcp add --transport http quickads-discover https://api.brandbooster.ai/mc
 ```
 Or install it as an extension: `gemini extensions install https://github.com/quickads-ai/quickads-mcp`. Then run `/mcp auth quickads` inside Gemini CLI and sign in.
 
+**Cline** (VS Code extension)
+Open Cline's MCP Servers panel, choose Configure MCP Servers, and add this to `cline_mcp_settings.json`:
+```json
+{
+  "mcpServers": {
+    "quickads": {
+      "type": "streamableHttp",
+      "url": "https://api.brandbooster.ai/mcp-quickads"
+    }
+  }
+}
+```
+Research only? Use `quickads-discover` and `https://api.brandbooster.ai/mcp-discover`. Cline opens the QuickAds sign-in in your browser the first time a tool needs it. Agent-readable steps: [llms-install.md](llms-install.md).
+
 ## Plugin and skill
 
 This repository is also a plugin marketplace. The `quickads` plugin connects two servers: `quickads-discover` (research, `/mcp-discover`, free) and `quickads` (research and creation, `/mcp-quickads`, creating ads uses credits). Each asks you to sign in once. It adds four skills:

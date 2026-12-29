@@ -7,6 +7,8 @@ QuickAds connects your AI assistant to ad research and ad production in one remo
 - **Research:** search ads that already ran, see a brand's ad mix at a glance, find competitors and similar ads, and get a breakdown and transcript of any ad.
 - **Create:** make image ads from templates or reference ads, and videos from templates, clips and storyboards.
 
+**See an example:** [a weekly report on two brands' US YouTube ads](examples/weekly-youtube-ads/), with the watchlist, a dated report, a link for every ad and steps to refresh it yourself.
+
 More skills: [quickads-video-ads](https://github.com/quickads-ai/quickads-video-ads) (hooks, UGC-style video ads, storyboards) and [quickads-image-ads](https://github.com/quickads-ai/quickads-image-ads) (image ads from a product URL or a reference ad, variations).
 
 This repository holds documentation, client configuration and agent skills. QuickAds is a hosted service; no source code is published here.

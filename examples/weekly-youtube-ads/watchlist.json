@@ -1,0 +1,9 @@
+{
+  "country": "United States",
+  "platform": "youtube_ads",
+  "week": "Monday to Sunday",
+  "brands": [
+    { "name": "Nike", "advertiser": "Nike, Inc.", "google_advertiser_id": "AR16735076323512287233" },
+    { "name": "Notion", "advertiser": "Notion Labs", "google_advertiser_id": "AR13309761427309854721" }
+  ]
+}

@@ -1,11 +1,19 @@
-# QuickAds MCP
+# QuickAds MCP: search competitor Facebook and Instagram ads
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-quickads-ai-quickads-mcp-671580b6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-quickads-ai-quickads-mcp-671580b6)
 
 
-QuickAds connects your AI assistant to ad research and ad production in one remote MCP server.
+Give your AI agent a brand name. It gets that brand's Facebook and Instagram ads, with the ad text, start date and a link to each ad in Meta's Ad Library. It also finds paid YouTube ads, plus TikTok and LinkedIn ads.
 
-- **Research:** search ads that already ran, see a brand's ad mix at a glance, find competitors and similar ads, and get a breakdown and transcript of any ad.
-- **Create:** make image ads from templates or reference ads, and videos from templates, clips and storyboards.
+- **Research (QuickAds Discover, free):** find a competitor's Facebook, Instagram, YouTube, TikTok and LinkedIn ads, see a brand's ad mix, and get similar ads, breakdowns and transcripts.
+- **Create (QuickAds, uses credits):** make image ads from templates or reference ads, and videos from templates, clips and storyboards.
+
+Try it in Claude Code:
+
+```bash
+claude mcp add --transport http --scope user quickads-discover https://api.brandbooster.ai/mcp-discover
+```
+
+Then ask: "Find Gymshark's newest Facebook ads and tell me what they are promoting."
 
 **See an example:** [a weekly report on two brands' US YouTube ads](examples/weekly-youtube-ads/), with the watchlist, a dated report, a link for every ad and steps to refresh it yourself.
 
@@ -18,15 +26,15 @@ This repository holds documentation, client configuration and agent skills. Quic
 | Server | Name in commands | URL | What it includes |
 |---|---|---|---|
 | QuickAds | `quickads` | `https://api.brandbooster.ai/mcp-quickads` | Ad research + image ads + video (creating ads uses credits) |
-| QuickAds Discover | `quickads-discover` | `https://api.brandbooster.ai/mcp-discover` | Ad research only (free with a QuickAds account) |
+| QuickAds Discover | `quickads-discover` | `https://api.brandbooster.ai/mcp-discover` | Competitor ad research. Free. Basic searches work without an account |
 
 - Transport: Streamable HTTP
-- Auth: OAuth 2.1 (dynamic client registration, PKCE). You sign in with your QuickAds account in the browser. No API key.
+- Auth: OAuth 2.1 (dynamic client registration, PKCE). No API key. Basic ad searches work without signing in. Tools that need an account ask you to sign in with QuickAds in the browser. See [Accounts and credits](#accounts-and-credits).
 - Official MCP Registry: `ai.quickads/quickads` and `ai.quickads/quickads-discover` (the old names `ai.brandbooster.api/quickads` and `ai.brandbooster.api/quickads-discover` still work)
 
 ## Connect
 
-Pick one server from the table above. The commands below add `quickads`. Research only? Use the name `quickads-discover` and the `/mcp-discover` URL in the same command. Every client signs you in to QuickAds in the browser the first time a tool runs.
+Pick one server from the table above. The commands below add `quickads`. Research only? Use the name `quickads-discover` and the `/mcp-discover` URL in the same command. You can skip the sign-in steps below if you only need basic ad searches. When a tool needs an account, your client asks you to sign in, or you can use the sign-in step for your client.
 
 **ChatGPT**
 Open the [QuickAds app in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aa2f4b4b2b0819199dbaa94be81be12), select Install plugin and sign in. Business workspaces may need an admin to allow it.
@@ -96,7 +104,7 @@ Research only? Use `quickads-discover` and `https://api.brandbooster.ai/mcp-disc
 
 ## Plugin and skill
 
-This repository is also a plugin marketplace. The `quickads` plugin connects two servers: `quickads-discover` (research, `/mcp-discover`, free) and `quickads` (research and creation, `/mcp-quickads`, creating ads uses credits). Each asks you to sign in once. It adds four skills:
+This repository is also a plugin marketplace. The `quickads` plugin connects two servers: `quickads-discover` (research, `/mcp-discover`, free) and `quickads` (research and creation, `/mcp-quickads`, creating ads uses credits). You sign in once for each server, when a tool needs an account. It adds four skills:
 
 - `quickads-ad-research`: a brand's ads at a glance, ads for a keyword or niche, or one ad explained with its transcript.
 - `competitor-ad-teardown`: name a brand and it finds the competitors, pulls their strongest ads and writes up the hooks, offers, formats and angles that repeat.
@@ -135,6 +143,9 @@ List video models · Check video credits · Build a storyboard · Generate a vid
 
 ## Example prompts
 
+- "Find Gymshark's newest Facebook ads and tell me what they are promoting."
+- "What Instagram ads is this competitor running? Link each one."
+- "What paid YouTube ads did Nike start in the US this week? Link each one."
 - "Show me Nike's ad snapshot."
 - "Find skincare video ads on TikTok from the last 30 days."
 - "Who are the closest competitors to this brand, and what are they running?"
@@ -144,7 +155,18 @@ List video models · Check video credits · Build a storyboard · Generate a vid
 
 ## Accounts and credits
 
-You need a QuickAds account, and you can create one during sign-in. Research tools work on any account. Image and video generation use your QuickAds plan's credits; image generation over MCP needs a paid plan. New users can start with a $1 trial. Plans and pricing: https://www.quickads.ai/pricing
+Without an account, all your calls share one limit: 100 a day per IP address, and up to 10 of them can be live searches.
+
+| | Without an account | Free account | Paid plan |
+|---|---|---|---|
+| Search saved ads, similar ads, brand snapshot, competitors, ad details | Yes | Yes | Yes |
+| Live search for fresh ads | Up to 10 a day | Up to 20 a day | Yes |
+| Ad breakdowns | Saved ones only | Yes, up to 20 new ones a day | Yes |
+| Ad transcripts | No | Yes | Yes |
+| Make image ads | No | No | Yes, uses credits |
+| Make videos | No | Needs credits | Yes, uses credits |
+
+You can create a free account during sign-in. Image and video generation use your QuickAds plan's credits; image generation over MCP needs a paid plan. New users can start with a $1 trial. Plans and pricing: https://www.quickads.ai/pricing
 
 ## Troubleshooting
 

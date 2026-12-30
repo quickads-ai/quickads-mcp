@@ -6,10 +6,10 @@ Ad research and ad creation for Claude Code and Codex. The plugin connects two h
 
 | Name | URL | What it does |
 |---|---|---|
-| `quickads-discover` | `https://api.brandbooster.ai/mcp-discover` | Ad research: search ads that already ran on Meta, TikTok, YouTube, Google and LinkedIn, a brand's ad snapshot, competitors, ad details and transcripts. Free with a QuickAds account. |
+| `quickads-discover` | `https://api.brandbooster.ai/mcp-discover` | Ad research: search ads that already ran on Meta, TikTok, YouTube, Google and LinkedIn, a brand's ad snapshot, competitors, ad details and transcripts. Free. Basic searches work without an account. |
 | `quickads` | `https://api.brandbooster.ai/mcp-quickads` | The same research tools plus image ads and video. Creating ads uses your plan's credits. |
 
-Each server asks you to sign in to QuickAds once, with OAuth in the browser. You can create an account there. There is no API key.
+Basic ad searches work without signing in. When a tool needs an account, sign in to QuickAds once for each server, with OAuth in the browser. You can create a free account there. There is no API key.
 
 ## Skills
 

@@ -9,7 +9,7 @@ QuickAds connects your AI assistant to ad research and ad production in one remo
 
 **See an example:** [a weekly report on two brands' US YouTube ads](examples/weekly-youtube-ads/), with the watchlist, a dated report, a link for every ad and steps to refresh it yourself.
 
-More skills: [quickads-video-ads](https://github.com/quickads-ai/quickads-video-ads) (hooks, UGC-style video ads, storyboards) and [quickads-image-ads](https://github.com/quickads-ai/quickads-image-ads) (image ads from a product URL or a reference ad, variations).
+More skills: [quickads-video-ads](https://github.com/quickads-ai/quickads-video-ads) (hooks, UGC-style video ads, storyboards), [quickads-image-ads](https://github.com/quickads-ai/quickads-image-ads) (image ads from a product URL or a reference ad, variations), and [quickads-micro-drama](https://github.com/nitinmahajanquickds/quickads-micro-drama) (9:16 AI micro-drama showrunner, 2x2 cast-lock sheets, valid-clip credit budgeting, and clip QC).
 
 This repository holds documentation, client configuration and agent skills. QuickAds is a hosted service; no source code is published here.
 
@@ -171,6 +171,10 @@ Ask your assistant to send feedback with `quickads_feedback`; it reaches the Qui
 **18 Dec 2026**
 - Ads from a product URL: the skill now asks for the template first, then the product, logo, colours and model, and quotes the cost for the model the user picked.
 - New skill repos for video ads and image ads, linked above.
+
+**2 Jan 2027**
+- Added AI Micro-Drama MCP skill pack ([quickads-micro-drama](https://github.com/nitinmahajanquickds/quickads-micro-drama)): four skills covering 10-episode 9:16 cliffhanger outlines, 2x2 character reference sheets within Seedance/Kling image caps, mixed-model credit budgeting with `check_video_credits` pre-spend gates, and staged clip QC.
+- Published EN & ES AI Micro-Drama MCP workflow guides and render-pricing technical spec.
 
 **16 Dec 2026**
 - Server names in every command: `quickads-discover` for `/mcp-discover` and `quickads` for `/mcp-quickads`. The plugin's research server was called `quickads` and its creation server `quickads-create`; reconnect if you added them under the old names.
